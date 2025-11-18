@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H4IVAAN. Landing Page</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        /* --- NEO-BRUTALIST BASICS --- */
+        .neo-border {
+            @apply border-4 border-black;
+        }
+
+        /* --- WATCH DOGS / CAMCORDER BACKGROUND EFFECTS --- */
+        .bg-system {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-color: #f0f0f0;
+            overflow: hidden;
+        }
+
+        /* 1. The Grid */
+        .bg-grid {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background-image: 
+                linear-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+            transform: perspective(500px) rotateX(60deg);
+            animation: grid-move 20s linear infinite;
+        }
+
+        /* 2. Scanlines */
+        .scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(
+                to bottom,
+                rgba(255,255,255,0),
+                rgba(255,255,255,0) 50%,
+                rgba(0,0,0,0.05) 50%,
+                rgba(0,0,0,0.05)
+            );
+            background-size: 100% 4px;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        /* 3. Vignette & Flicker */
+        .camcorder-overlay {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle, rgba(0,0,0,0) 60%, rgba(0,0,0,0.4) 100%);
+            pointer-events: none;
+            z-index: 51;
+            animation: flicker 0.15s infinite;
+            opacity: 1;
+        }
+
+        /* --- GLITCH TEXT EFFECT --- */
+        .glitch {
+            position: relative;
+            color: black;
+        }
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #f0f0f0; /* Matches bg color to hide main text behind */
+        }
+        .glitch::before {
+            left: 2px;
+            text-shadow: -1px 0 red;
+            clip: rect(24px, 550px, 90px, 0);
+            animation: glitch-anim-2 5s infinite linear alternate-reverse;
+        }
+        .glitch::after {
+            left: -2px;
+            text-shadow: -1px 0 blue;
+            clip: rect(85px, 550px, 140px, 0);
+            animation: glitch-anim 4s infinite linear alternate-reverse;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes grid-move {
+            0% { transform: perspective(500px) rotateX(60deg) translateY(0); }
+            100% { transform: perspective(500px) rotateX(60deg) translateY(40px); }
+        }
+
+        @keyframes flicker {
+            0% { opacity: 0.97; }
+            5% { opacity: 0.95; }
+            10% { opacity: 0.9; }
+            15% { opacity: 0.95; }
+            20% { opacity: 0.99; }
+            50% { opacity: 0.95; }
+            80% { opacity: 0.9; }
+            100% { opacity: 0.98; }
+        }
+
+        @keyframes glitch-anim {
+            0% { clip: rect(13px, 9999px, 88px, 0); }
+            20% { clip: rect(109px, 9999px, 82px, 0); }
+            40% { clip: rect(5px, 9999px, 12px, 0); }
+            60% { clip: rect(66px, 9999px, 40px, 0); }
+            80% { clip: rect(20px, 9999px, 100px, 0); }
+            100% { clip: rect(85px, 9999px, 34px, 0); }
+        }
+        @keyframes glitch-anim-2 {
+            0% { clip: rect(120px, 9999px, 4px, 0); }
+            20% { clip: rect(45px, 9999px, 100px, 0); }
+            40% { clip: rect(10px, 9999px, 77px, 0); }
+            60% { clip: rect(90px, 9999px, 2px, 0); }
+            80% { clip: rect(150px, 9999px, 30px, 0); }
+            100% { clip: rect(60px, 9999px, 80px, 0); }
+        }
+
+        /* --- SCROLL ANIMATIONS --- */
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .scroll-animate.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .scroll-animate-stagger .track-item {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+        }
+        .scroll-animate-stagger.is-visible .track-item {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Delays */
+        .scroll-animate-stagger.is-visible .track-item:nth-child(1) { transition-delay: 0.1s; }
+        .scroll-animate-stagger.is-visible .track-item:nth-child(2) { transition-delay: 0.2s; }
+        .scroll-animate-stagger.is-visible .track-item:nth-child(3) { transition-delay: 0.3s; }
+        .scroll-animate-stagger.is-visible .track-item:nth-child(4) { transition-delay: 0.4s; }
+
+    </style>
+</head>
+<body class="text-black font-sans antialiased overflow-x-hidden relative">
+
+    <div class="bg-system">
+        <div class="bg-grid"></div>
+    </div>
+    <div class="scanlines"></div>
+    <div class="camcorder-overlay"></div>
+
+    <section class="container mx-auto px-6 py-24 md:py-32 min-h-screen flex items-center relative z-10">
+        <div class="flex flex-col-reverse md:grid md:grid-cols-2 gap-12 items-center">
+            
+            <div class="scroll-animate">
+                <h1 class="glitch text-6xl md:text-8xl font-extrabold uppercase whitespace-nowrap" data-text="H4I-A_N">
+                    H4IVAAN.
+                </h1>
+                
+                <div class="flex items-center gap-2 mt-6 border-t-4 border-black pt-4 w-max">
+                    <div class="w-3 h-3 bg-red-600 rounded-full animate-pulse"></div>
+                    <p class="font-mono text-xl tracking-widest">REC // 00:04:20</p>
+                </div>
+
+                <p class="font-mono text-lg mt-2 opacity-75">
+                    Electronic Producer / Rapper
+                </p>
+                
+                <div class="mt-8">
+                    <a href="#tracks" class="inline-block py-3 px-8 bg-black text-white text-lg font-bold uppercase border-4 border-black transition-all duration-200 hover:bg-white hover:text-black shadow-[4px_4px_0px_rgba(255,0,0,0.5)] hover:shadow-[8px_8px_0px_rgba(255,0,0,1)]">
+                        Initiate Uplink
+                    </a>
+                </div>
+            </div>
+
+            <div class="scroll-animate" style="transition-delay: 200ms;">
+                <div class="relative p-2 bg-white border-4 border-black shadow-[12px_12px_0px_#000]">
+                    <img src="./profile.jpeg" 
+                         alt="Artist Photo" 
+                         class="w-full h-full object-cover contrast-125 brightness-90">
+                     
+                     <div class="absolute top-0 left-0 w-8 h-8 border-t-4 border-l-4 border-red-500 -mt-2 -ml-2"></div>
+                     <div class="absolute bottom-0 right-0 w-8 h-8 border-b-4 border-r-4 border-red-500 -mb-2 -mr-2"></div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="tracks" class="bg-neutral-100/90 backdrop-blur-sm py-24 md:py-32 border-t-4 border-black relative z-10">
+        <div class="container mx-auto px-6">
+            
+            <div class="text-center mb-16 scroll-animate">
+                <span class="bg-black text-white px-2 py-1 font-mono text-sm">SYSTEM_LOG: NEW_UPLOADS</span>
+                <h2 class="text-6xl md:text-7xl font-extrabold uppercase mt-2">
+                    Releases
+                </h2>
+            </div>
+
+            <div id="song-list" class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-6xl mx-auto scroll-animate-stagger">
+                </div>
+
+        </div>
+    </section>
+
+    <footer class="bg-black text-white p-10 relative z-10 border-t-4 border-red-600">
+        <div class="container mx-auto text-center font-mono">
+            <p class="animate-pulse">/// CONNECTION TERMINATED ///</p>
+            <p class="text-neutral-500 text-sm mt-2">© PSYCHOKNOTs 2025 H4IVAAN.</p>
+        </div>
+    </footer>
+
+    <script>
+        const songs = [
+            {
+                embedUrl: "https://open.spotify.com/embed/track/3JUnfwOLLhYoMycZxkpQ30?utm_source=generator&theme=0", 
+                ytMusicUrl: "https://music.youtube.com/"
+            },
+            {
+                embedUrl: "https://open.spotify.com/embed/track/4WCsck3bi6h9daRrDyaNaW?utm_source=generator&theme=0",
+                ytMusicUrl: "https://music.youtube.com/"
+                
+            },
+            {
+                embedUrl: "https://open.spotify.com/embed/track/3qQRVLuG3oYAyPVQ9Of1eR?utm_source=generator&theme=0",
+                ytMusicUrl: "https://music.youtube.com/"
+            },
+            {
+                embedUrl: "https://open.spotify.com/embed/track/4r2bM59UUU4YrKOROepExW?utm_source=generator&theme=0",
+                ytMusicUrl: "https://music.youtube.com/"
+            }
+        ];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const songListContainer = document.getElementById('song-list');
+            
+            songs.forEach(song => {
+                const wrapper = document.createElement('div');
+                // Added extra backdrop-blur and alpha background to make cards pop against the glitch bg
+                wrapper.className = 'track-item bg-white/95 border-4 border-black p-4 shadow-[8px_8px_0px_#000] transition-all duration-200 hover:shadow-[12px_12px_0px_#ef4444] hover:-translate-y-1';
+                
+                wrapper.innerHTML = `
+                    <div class="w-full relative">
+                        <div class="absolute -top-2 -left-2 w-4 h-4 border-t-2 border-l-2 border-black"></div>
+                        <iframe style="border-radius:0px" src="${song.embedUrl}" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                    </div>
+
+                    <div class="mt-4 flex justify-end items-center gap-3 border-t-2 border-neutral-200 pt-3">
+                        <span class="font-mono font-bold text-sm uppercase tracking-tighter">Alt_Source: YouTube</span>
+                        <a href="${song.ytMusicUrl}" target="_blank" title="Listen on YouTube Music"
+                           class="flex items-center justify-center w-10 h-10 bg-white border-2 border-black shadow-[2px_2px_0px_#ef4444] hover:bg-black hover:text-white hover:shadow-[4px_4px_0px_#ef4444] hover:-translate-y-0.5 transition-all duration-200">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z" />
+                            </svg>
+                        </a>
+                    </div>
+                `;
+                
+                songListContainer.appendChild(wrapper);
+            });
+
+            // --- ANIMATION OBSERVER ---
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.scroll-animate, .scroll-animate-stagger').forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
